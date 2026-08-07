@@ -123,3 +123,13 @@ body.tab-mode .qr-card,body.tab-mode .map-card{min-height:280px}
 
 /* Courses mobile: title first, then image left and lesson list right. */
 @media(max-width:700px){body.tab-mode .courses .course-row{grid-template-columns:120px minmax(0,1fr)!important;column-gap:18px;row-gap:12px}body.tab-mode .courses .course-row>div:first-child{grid-column:1/-1;grid-row:1}body.tab-mode .courses .course-row .landmark{grid-column:1;grid-row:2;width:120px!important;height:120px!important;align-self:start}body.tab-mode .courses .course-row ul{grid-column:2;grid-row:2;display:flex!important;flex-direction:column;height:120px;margin:0!important;align-self:start}body.tab-mode .courses .course-row li{display:flex;flex:1;align-items:center;width:100%;min-height:0;padding:0}}
+
+/* Trial application form */
+dialog input,dialog select{display:block;width:100%;margin-top:8px;padding:14px;border:var(--line);border-radius:0;background:#fff;font:inherit;color:var(--ink)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-status{min-height:20px;margin:0;font-size:13px;line-height:1.5}
+.form-status.error{color:#b22b20}
+.form-status.success{color:#176b3a}
+.submit-btn:disabled{cursor:wait;opacity:.6}
+dialog[data-mode="login"] .trial-only{display:none}
+@media(max-width:480px){dialog{padding:38px 24px}.form-row{grid-template-columns:1fr}}

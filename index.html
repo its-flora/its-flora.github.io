@@ -99,7 +99,17 @@
 
   <dialog id="modal">
     <button class="modal-close" aria-label="닫기">×</button><h2 class="modal-title"></h2><p class="modal-copy"></p>
-    <form method="dialog"><label>이름<input type="text" placeholder="홍길동" required></label><label>이메일<input type="email" placeholder="hello@example.com" required></label><button class="pill primary" type="submit">신청하기 <span>→</span></button></form>
+    <form id="trial-form">
+      <label class="trial-only">이름<input type="text" name="name" placeholder="홍길동" autocomplete="name" required></label>
+      <label class="trial-only">전화번호<input type="tel" name="phone" placeholder="010-1234-5678" autocomplete="tel" inputmode="tel" required></label>
+      <label>이메일<input type="email" name="email" placeholder="hello@example.com" autocomplete="email" required></label>
+      <div class="form-row trial-only">
+        <label>관심 언어<select name="language" required><option value="" selected disabled>선택해 주세요</option><option value="한국어">한국어</option><option value="중국어">중국어</option><option value="영어">영어</option></select></label>
+        <label>레벨<select name="level" required><option value="" selected disabled>선택해 주세요</option><option value="입문">입문</option><option value="초급">초급</option><option value="중급">중급</option><option value="고급">고급</option></select></label>
+      </div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <button class="pill primary submit-btn" type="submit">신청하기 <span>→</span></button>
+    </form>
   </dialog>
   <script src="script.js"></script>
 </body>
