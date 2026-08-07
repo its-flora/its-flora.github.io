@@ -102,15 +102,20 @@
     <form id="trial-form">
       <label class="trial-only">이름<input type="text" name="name" placeholder="홍길동" autocomplete="name" required></label>
       <label class="trial-only">전화번호<input type="tel" name="phone" placeholder="010-1234-5678" autocomplete="tel" inputmode="tel" required></label>
+      <label class="signup-only">회원 유형<select name="role" required><option value="" selected disabled>선택해 주세요</option><option value="student">학습자</option><option value="teacher">강사</option></select></label>
+      <label class="signup-only">이름<input type="text" name="signupName" placeholder="홍길동" autocomplete="name" required></label>
+      <label class="signup-only">전화번호<input type="tel" name="signupPhone" placeholder="010-1234-5678" autocomplete="tel" inputmode="tel" required></label>
       <label>이메일<input type="email" name="email" placeholder="hello@example.com" autocomplete="email" required></label>
+      <label class="auth-only">비밀번호<input type="password" name="password" placeholder="6자 이상 입력" autocomplete="current-password" minlength="6" required></label>
       <div class="form-row trial-only">
         <label>관심 언어<select name="language" required><option value="" selected disabled>선택해 주세요</option><option value="한국어">한국어</option><option value="중국어">중국어</option><option value="영어">영어</option></select></label>
         <label>레벨<select name="level" required><option value="" selected disabled>선택해 주세요</option><option value="입문">입문</option><option value="초급">초급</option><option value="중급">중급</option><option value="고급">고급</option></select></label>
       </div>
       <p class="form-status" role="status" aria-live="polite"></p>
       <button class="pill primary submit-btn" type="submit">신청하기 <span>→</span></button>
+      <button class="auth-switch auth-only" type="button"></button>
     </form>
   </dialog>
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

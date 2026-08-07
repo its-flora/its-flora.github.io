@@ -131,5 +131,7 @@ dialog input,dialog select{display:block;width:100%;margin-top:8px;padding:14px;
 .form-status.error{color:#b22b20}
 .form-status.success{color:#176b3a}
 .submit-btn:disabled{cursor:wait;opacity:.6}
-dialog[data-mode="login"] .trial-only{display:none}
+dialog:not([data-mode="trial"]) .trial-only{display:none}
+dialog:not([data-mode="login"]) .login-only,dialog:not([data-mode="signup"]) .signup-only,dialog[data-mode="trial"] .auth-only{display:none}
+.auth-switch{width:100%;border:var(--line);border-radius:50px;background:transparent;padding:14px 22px;cursor:pointer;font:inherit}
 @media(max-width:480px){dialog{padding:38px 24px}.form-row{grid-template-columns:1fr}}
