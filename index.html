@@ -12,11 +12,18 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="홈으로">Park Hyejung<span class="brand-dot">.</span></a>
-    <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav" aria-label="주 메뉴">
-      <a href="#home" class="active">Home</a><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a>
-    </nav>
+    <div class="public-menu-group">
+      <button class="brand" type="button" aria-label="회사 메뉴 열기" aria-expanded="false">Park Hyejung<span class="brand-dot">.</span></button>
+      <nav class="nav public-nav" aria-label="회사 메뉴">
+        <a href="#home" class="active">Home</a><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="learning-menu-group" hidden>
+      <nav class="learning-nav" aria-label="학습 메뉴">
+        <button type="button" data-learning-page="mypage">MyPage</button><button type="button" data-learning-page="classroom">Classroom</button>
+      </nav>
+      <button class="learning-brand" type="button" aria-label="학습 메뉴 열기" aria-expanded="false">Learning<span class="brand-dot">.</span></button>
+    </div>
     <button class="login-btn" data-modal="login">Log in <span>↗</span></button>
   </header>
 
@@ -95,6 +102,32 @@
       </div>
       <footer><p>© 2026 PARK HYEJUNG LANGUAGE STUDIO</p></footer>
     </section>
+
+    <section id="mypage" class="member-page section" data-section hidden>
+      <div class="member-page-inner">
+        <p class="section-no">LEARNING · MEMBER</p>
+        <h2>My Page<span class="brand-dot">.</span></h2>
+        <p class="member-lead">회원정보를 확인하고 수정할 수 있습니다.</p>
+        <form id="profile-form" class="profile-form">
+          <div class="profile-grid">
+            <label>회원 유형<input type="text" name="roleLabel" readonly></label>
+            <label>이메일<input type="email" name="profileEmail" readonly></label>
+            <label>이름<input type="text" name="profileName" autocomplete="name" required></label>
+            <label>닉네임<input type="text" name="profileNickname" autocomplete="nickname" required></label>
+            <label>전화번호<input type="tel" name="profilePhone" autocomplete="tel" inputmode="tel" required></label>
+          </div>
+          <div class="password-change">
+            <h3>비밀번호 수정하기</h3>
+            <div class="profile-grid">
+              <label>새 비밀번호<span class="password-input"><input type="password" name="newPassword" autocomplete="new-password" minlength="6" placeholder="변경할 때만 입력"><button class="password-visibility" type="button" aria-label="새 비밀번호 보기" aria-pressed="false"></button></span></label>
+              <label>새 비밀번호 확인<span class="password-input"><input type="password" name="confirmPassword" autocomplete="new-password" minlength="6" placeholder="비밀번호 다시 입력"><button class="password-visibility" type="button" aria-label="비밀번호 확인값 보기" aria-pressed="false"></button></span><span class="password-match-error" role="alert">비밀번호가 일치하지 않습니다.</span></label>
+            </div>
+          </div>
+          <p class="profile-status form-status" role="status" aria-live="polite"></p>
+          <button class="pill primary profile-save" type="submit">회원정보 저장 <span>→</span></button>
+        </form>
+      </div>
+    </section>
   </main>
 
   <dialog id="modal">
@@ -114,6 +147,16 @@
       <p class="form-status" role="status" aria-live="polite"></p>
       <button class="pill primary submit-btn" type="submit">신청하기 <span>→</span></button>
       <button class="auth-switch auth-only" type="button"></button>
+    </form>
+  </dialog>
+  <dialog id="reauth-modal" class="reauth-modal">
+    <button class="reauth-close modal-close" type="button" aria-label="닫기">×</button>
+    <h2>CONFIRM</h2>
+    <p>회원정보 변경을 위해 현재 비밀번호를 입력해 주세요.</p>
+    <form id="reauth-form">
+      <label>현재 비밀번호<input type="password" name="currentPassword" autocomplete="current-password" required></label>
+      <p class="reauth-status form-status" role="status" aria-live="polite"></p>
+      <button class="pill primary" type="submit">확인 <span>→</span></button>
     </form>
   </dialog>
   <script type="module" src="script.js"></script>

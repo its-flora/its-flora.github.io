@@ -135,3 +135,47 @@ dialog:not([data-mode="trial"]) .trial-only{display:none}
 dialog:not([data-mode="login"]) .login-only,dialog:not([data-mode="signup"]) .signup-only,dialog[data-mode="trial"] .auth-only{display:none}
 .auth-switch{width:100%;border:var(--line);border-radius:50px;background:transparent;padding:14px 22px;cursor:pointer;font:inherit}
 @media(max-width:480px){dialog{padding:38px 24px}.form-row{grid-template-columns:1fr}}
+
+/* Expandable public and learning header menus */
+.site-header{grid-template-columns:minmax(0,1fr) auto auto;gap:18px}
+.public-menu-group,.learning-menu-group{display:flex;align-items:center;gap:30px;height:100%;min-width:0}
+.brand,.learning-brand{flex:0 0 auto;border:0;background:none;padding:12px 0;cursor:pointer;color:var(--ink)}
+.learning-brand{font:700 clamp(18px,1.5vw,24px)/1 "Playfair Display";white-space:nowrap}
+.public-nav,.learning-nav{display:flex;align-items:center;height:100%;max-width:0;opacity:0;overflow:hidden;pointer-events:none;transition:max-width .35s ease,opacity .2s ease}
+.public-nav.open{max-width:520px;opacity:1;pointer-events:auto}
+.learning-nav.open{max-width:230px;opacity:1;pointer-events:auto}
+.public-nav a,.learning-nav button{flex:0 0 auto;height:100%;display:grid;place-items:center;padding:0 20px;border:0;border-left:var(--line);background:transparent;font-size:12px;text-transform:uppercase;letter-spacing:.07em;cursor:pointer}
+.public-nav a:last-child,.learning-nav button:last-child{border-right:var(--line)}
+.public-nav a.active{background:var(--yellow)}
+.learning-menu-group[hidden]{display:none}
+
+@media(max-width:900px){.site-header{grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:0 14px}.public-menu-group,.learning-menu-group{position:static;gap:14px}.public-nav,.learning-nav{position:absolute;top:72px;height:auto;max-width:none!important;background:var(--paper);border-bottom:var(--line);opacity:0;pointer-events:none;display:flex;flex-direction:column}.public-nav{left:0;right:0}.learning-nav{right:0;width:min(260px,100%)}.public-nav.open,.learning-nav.open{opacity:1;pointer-events:auto}.public-nav a,.learning-nav button{width:100%;height:48px;border:0;border-top:var(--line)}.public-nav a:last-child,.learning-nav button:last-child{border-right:0}.brand{font-size:17px}.learning-brand{font-size:17px}.login-btn{padding:10px 13px}}
+
+@media(max-width:520px){.site-header{gap:8px}.learning-brand{font-size:15px}.login-btn{font-size:12px;padding:9px 11px}}
+
+/* Learning member profile */
+.member-page{background:var(--paper);overflow-y:auto!important}
+.member-page-inner{width:min(900px,100%);margin:0 auto;padding:clamp(55px,9vh,110px) 30px 70px}
+.member-page h2{font-size:clamp(62px,8vw,120px);line-height:.9;margin:24px 0}
+.member-lead{font-size:16px;color:#555;margin-bottom:45px}
+.profile-form{border-top:var(--line);padding-top:30px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px}
+.profile-form label{font-size:12px;font-weight:600;letter-spacing:.08em}
+.profile-form input{display:block;width:100%;margin-top:9px;padding:15px;border:var(--line);border-radius:0;background:#fff;font:inherit;color:var(--ink)}
+.profile-form input[readonly]{background:#e9e6dc;color:#666}
+.password-change{margin-top:42px;padding-top:30px;border-top:var(--line)}
+.password-change h3{margin:0 0 22px;font:600 22px/1.2 "DM Sans","Noto Sans KR",sans-serif;letter-spacing:-.02em}
+.password-input{position:relative;display:block}
+.password-input input{padding-right:48px}
+.password-visibility{position:absolute;right:0;top:9px;width:46px;height:48px;border:0;background:transparent;cursor:pointer}
+.password-visibility:before{content:"";position:absolute;left:13px;top:16px;width:18px;height:12px;border:1.5px solid currentColor;border-radius:50%/60%}
+.password-visibility:after{content:"";position:absolute;left:20px;top:20px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.password-visibility[aria-pressed="true"]{color:var(--blue)}
+.password-match-error{display:none;margin-top:7px;color:#b22b20;font-size:12px;font-weight:500;letter-spacing:0}
+.password-match-error.visible{display:block}
+.profile-status{margin:18px 0 0}
+.profile-save{min-width:230px}
+.profile-save:disabled{cursor:wait;opacity:.6}
+@media(max-width:650px){.member-page-inner{padding:45px 18px 60px}.member-page h2{font-size:17vw}.member-lead{margin-bottom:32px}.profile-grid{grid-template-columns:1fr;gap:18px}.profile-save{width:100%}}
+.reauth-modal{width:min(460px,calc(100% - 30px))}
+.reauth-modal h2{font-size:clamp(38px,8vw,58px)}
