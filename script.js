@@ -116,7 +116,7 @@ form.addEventListener('submit', async event => {
     try {
       const credential = await createUserWithEmailAndPassword(auth, data.get('email').trim(), data.get('password'));
       await updateProfile(credential.user, { displayName: data.get('signupName').trim() });
-      await setDoc(doc(db, 'users', credential.user.uid), {
+      const profileSave = setDoc(doc(db, 'users', credential.user.uid), {
         role: data.get('role'),
         name: data.get('signupName').trim(),
         phone: data.get('signupPhone').trim(),
@@ -125,7 +125,9 @@ form.addEventListener('submit', async event => {
       });
       form.reset();
       setStatus('회원가입과 로그인이 완료되었습니다.', 'success');
-      setTimeout(() => modal.close(), 900);
+      submitButton.disabled = false;
+      modal.close();
+      profileSave.catch(error => console.error('회원 프로필 저장 실패:', error));
     } catch (error) {
       if (error.code === 'auth/email-already-in-use') setStatus('이미 가입된 이메일입니다.', 'error');
       else if (error.code === 'auth/weak-password') setStatus('비밀번호는 6자 이상 입력해 주세요.', 'error');
