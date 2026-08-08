@@ -10,10 +10,27 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="intro-active">
+  <section class="site-intro" aria-label="사이트 시작 화면">
+    <div class="language-switcher intro-language">
+      <button class="language-toggle" type="button" aria-label="언어 선택" aria-expanded="false"><span class="language-current">한국어</span><span class="language-arrow" aria-hidden="true">⌄</span></button>
+      <div class="language-menu" hidden><button type="button" data-language="ko">한국어</button><button type="button" data-language="zh">中文</button><button type="button" data-language="en">English</button></div>
+    </div>
+    <img src="assets/hero.png" alt="함께 언어를 배우는 다양한 성인 학습자들">
+    <div class="intro-shade" aria-hidden="true"></div>
+    <nav class="intro-choice" aria-label="사이트 선택">
+      <button class="intro-about" type="button"><span class="intro-choice-title">ABOUT</span><small class="intro-about-label">소개</small></button>
+      <button class="intro-learn" type="button" aria-label="학습 페이지로 이동"><span class="intro-choice-title">LEARN</span><small class="intro-learn-label">학습하기</small></button>
+    </nav>
+    <p class="intro-signature">LINGUA BRIDGE LANGUAGE STUDIO · SEOUL</p>
+  </section>
   <header class="site-header">
     <div class="public-menu-group">
-      <button class="brand" type="button" aria-label="회사 메뉴 열기" aria-expanded="false">Park Hyejung<span class="brand-dot">.</span></button>
+      <button class="brand" type="button" aria-label="회사 메뉴 열기" aria-expanded="false" data-tooltip="메인 화면으로 이동합니다">
+        <img src="로고.png" alt="LinguaBridge">
+      </button>
+      <span class="header-color-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <button class="public-menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="nav public-nav" aria-label="회사 메뉴">
         <a href="#home" class="active">Home</a><a href="#courses">Courses</a><a href="#about">About</a><a href="#contact">Contact</a>
       </nav>
@@ -25,6 +42,10 @@
       <button class="learning-brand" type="button" aria-label="학습 메뉴 열기" aria-expanded="false">Learning<span class="brand-dot">.</span></button>
     </div>
     <button class="login-btn" data-modal="login">Log in <span>↗</span></button>
+    <div class="language-switcher header-language">
+      <button class="language-toggle" type="button" aria-label="언어 선택" aria-expanded="false"><span class="language-current">한국어</span><span class="language-arrow" aria-hidden="true">⌄</span></button>
+      <div class="language-menu" hidden><button type="button" data-language="ko">한국어</button><button type="button" data-language="zh">中文</button><button type="button" data-language="en">English</button></div>
+    </div>
   </header>
 
   <main>
@@ -41,7 +62,7 @@
       </div>
       <div class="intro-panel intro-content">
         <h2>Words become<br>your world.</h2>
-        <p>Park Hyejung은 대화에서 시작해 자신감으로 이어지는 언어 교육을 만듭니다. 검증된 커리큘럼과 세심한 피드백으로 오늘 배운 표현이 내일의 진짜 대화가 되도록 돕습니다.</p>
+        <p>Lingua Bridge는 대화에서 시작해 자신감으로 이어지는 언어 교육을 만듭니다. 검증된 커리큘럼과 세심한 피드백으로 오늘 배운 표현이 내일의 진짜 대화가 되도록 돕습니다.</p>
         <button class="pill primary" data-modal="trial">1회 무료 체험 <span>→</span></button>
       </div>
       <div class="intro-panel line-art"><i></i><b></b></div>
@@ -90,8 +111,8 @@
     <section id="contact" class="contact section" data-section>
       <div class="contact-inner">
         <h2>Let’s start a<br><em>conversation.</em></h2>
-        <a class="contact-line" href="mailto:hello@parkhyejung.kr"><span>Email</span><strong>hello@parkhyejung.kr</strong><b>↗</b></a>
-        <a class="contact-line" href="tel:+82212345678"><span>Phone</span><strong>+82 2 1234 5678</strong><b>↗</b></a>
+        <a class="contact-line" href="mailto:gphj06@gmail.com"><span>Email</span><strong>gphj06@gmail.com</strong><b>↗</b></a>
+        <a class="contact-line" href="tel:+821075741384"><span>Phone</span><strong>+82 10 7574 1384</strong><b>↗</b></a>
         <div class="contact-visuals">
           <div class="qr-card"><div id="qr"><img src="wechat-qr.jpg" alt="Park Hyejung WeChat QR 코드"></div></div>
           <div class="map-card" aria-label="경기 남양주시 와부읍 월문리 506-1 지도">
